@@ -6,7 +6,8 @@
 \title{Covariate surface for Galicia prediction}
 \format{
 A data frame with 1508 rows and 3 columns: \code{pm10},
-  \code{long}, \code{lat}.
+  \code{long}, \code{lat}. Coordinates are decimal degrees (EPSG:4326),
+  derived from the corresponding rows of \code{galicia_grid}.
 }
 \usage{
 galicia_pred

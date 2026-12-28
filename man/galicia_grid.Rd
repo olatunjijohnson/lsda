@@ -6,13 +6,14 @@
 \title{Prediction grid for Galicia}
 \format{
 A data frame with 1508 rows and 2 columns, \code{X} and \code{Y},
-  in kilometres.
+  in kilometres in UTM zone 29N (EPSG:32629). Multiply by 1000 before
+  assigning this metre-based CRS.
 }
 \usage{
 galicia_grid
 }
 \description{
-A regular grid covering the Galicia study region, for mapping kriging
+A regular 5 km grid covering the Galicia study region, for mapping kriging
 predictions in week 8.
 }
 \seealso{

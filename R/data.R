@@ -2,8 +2,9 @@
 
 #' Cattle bodyweight data
 #'
-#' Bodyweight of 60 cattle in two treatment groups, recorded at 11 equally
-#' spaced time points. A balanced design: every animal is measured at every
+#' Bodyweight of 60 cattle in two treatment groups, recorded on days 0, 14,
+#' 28, 42, 56, 70, 84, 98, 112, 126 and 133. The final gap is one week.
+#' A balanced design: every animal is measured at every
 #' time, which makes it the natural first example for exploring within-subject
 #' correlation.
 #'
@@ -122,11 +123,12 @@
 
 #' Prediction grid for Galicia
 #'
-#' A regular grid covering the Galicia study region, for mapping kriging
+#' A regular 5 km grid covering the Galicia study region, for mapping kriging
 #' predictions in week 8.
 #'
 #' @format A data frame with 1508 rows and 2 columns, \code{X} and \code{Y},
-#'   in kilometres.
+#'   in kilometres in UTM zone 29N (EPSG:32629). Multiply by 1000 before
+#'   assigning this metre-based CRS.
 #' @seealso \code{\link{galicia}}
 "galicia_grid"
 
@@ -136,7 +138,8 @@
 #' PM10 as a covariate can be used for prediction.
 #'
 #' @format A data frame with 1508 rows and 3 columns: \code{pm10},
-#'   \code{long}, \code{lat}.
+#'   \code{long}, \code{lat}. Coordinates are decimal degrees (EPSG:4326),
+#'   derived from the corresponding rows of \code{galicia_grid}.
 #' @seealso \code{\link{galicia}}
 "galicia_pred"
 

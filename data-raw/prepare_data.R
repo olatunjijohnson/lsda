@@ -22,7 +22,8 @@ save_it <- function(obj, name) {
 }
 
 # ---- 1. cattle -------------------------------------------------------------
-# 60 animals, 2 treatment groups, bodyweight at 11 equally spaced times.
+# 60 animals, 2 treatment groups, bodyweight at 11 occasions: days 0, 14, 28,
+# 42, 56, 70, 84, 98, 112, 126 and 133 (the last gap is one week).
 # Raw file is headerless: col 1 = group, cols 2-12 = the 11 weights.
 #
 # group is deliberately left as numeric 0/1 rather than converted to a factor.
@@ -64,6 +65,14 @@ save_it(galicia, "galicia")
 galicia_grid <- utils::read.csv(file.path(raw, "grid_pred_galicia.csv"))
 save_it(galicia_grid, "galicia_grid")
 galicia_pred <- utils::read.csv(file.path(raw, "predictors_galicia.csv"))
+# The supplied longitude/latitude columns were transformed using the wrong
+# projection. Derive them from the matching 5 km UTM zone 29N grid instead.
+stopifnot(nrow(galicia_pred) == nrow(galicia_grid))
+galicia_locations <- sf::st_as_sf(1000 * galicia_grid,
+                                  coords = c("X", "Y"), crs = 32629)
+galicia_lonlat <- sf::st_coordinates(sf::st_transform(galicia_locations, 4326))
+galicia_pred$long <- galicia_lonlat[, 1]
+galicia_pred$lat <- galicia_lonlat[, 2]
 save_it(galicia_pred, "galicia_pred")
 
 # ---- 6. loaloa -------------------------------------------------------------

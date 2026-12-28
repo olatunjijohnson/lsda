@@ -29,8 +29,9 @@ Used throughout weeks 1-3 of MATH48132/68132. Originally distributed
 cattle
 }
 \description{
-Bodyweight of 60 cattle in two treatment groups, recorded at 11 equally
-spaced time points. A balanced design: every animal is measured at every
+Bodyweight of 60 cattle in two treatment groups, recorded on days 0, 14,
+28, 42, 56, 70, 84, 98, 112, 126 and 133. The final gap is one week.
+A balanced design: every animal is measured at every
 time, which makes it the natural first example for exploring within-subject
 correlation.
 }
